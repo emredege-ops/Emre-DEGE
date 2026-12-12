@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+memory.json
+ngrok.log
+.pytest_cache/
