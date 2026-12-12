@@ -88,6 +88,17 @@ Twilio Console → Messaging → Try it out → Send a WhatsApp message → Sand
 
 ---
 
+## Mizan Okuma (mizan_agent.py)
+
+WhatsApp'tan içinde "mizan" geçen mesaj → `MIZAN_KLASOR` içindeki en güncel mizan Excel'i okunur.
+
+- Logo / Mikro / Netsis tarzı çıktıları okur: üst başlık satırları, kapak sayfası,
+  iki satırlı başlık (TUTAR/BAKİYE → BORÇ/ALACAK), metin sayılar ("1.234.567,89"), hiyerarşik kodlar.
+- Kontroller Python'da kesin yapılır: denge, dosyadaki GENEL TOPLAM, ana hesap = alt hesaplar, ters bakiye.
+- Claude (ANTHROPIC_API_KEY varsa) sadece yorum ekler; anahtar yoksa yerel rapor yine gider.
+- Elle test: `python mizan_agent.py C:\...\mizan.xlsx --yerel`
+- Otomatik testler: `python -m pip install pytest` sonra `python -m pytest tests -q`
+
 ## Bilinen Sorunlar
 
 - llama3.1:8b bazen var olmayan araç adı üretiyor (model sınırlılığı)

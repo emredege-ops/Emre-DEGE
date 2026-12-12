@@ -22,6 +22,7 @@ from config import (
     TWILIO_ACCOUNT_SID,
     TWILIO_AUTH_TOKEN,
     TWILIO_WHATSAPP_FROM,
+    twilio_eksikleri,
 )
 
 app = Flask(__name__)
@@ -108,6 +109,9 @@ def webhook():
 # ------------------------------------------------------------------ #
 
 if __name__ == "__main__":
+    eksik = twilio_eksikleri()
+    if eksik:
+        raise SystemExit(f".env eksik: {', '.join(eksik)}")
     print("🤖 Baş Agent hazır")
     print(f"📱 Bildirimler → {OWNER_WHATSAPP}")
     print("🌐 Webhook dinleniyor: http://0.0.0.0:5000/webhook")
